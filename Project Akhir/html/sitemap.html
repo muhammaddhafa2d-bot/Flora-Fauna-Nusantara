@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peta Situs (Sitemap HTML) - Puspa & Satwa Nusantara</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- NAVBAR (sama di semua halaman) -->
+    <header class="navbar" id="navbar">
+        <a class="logo" href="index.html" style="text-decoration:none;color:inherit;">
+            <img src="../image/Logo/logo.png" alt="Logo Puspa & Satwa Nusantara" class="logo-img">
+            <span>Puspa &amp; Satwa Nusantara</span>
+        </a>
+
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Buka menu navigasi"
+            aria-expanded="false" aria-controls="menuNav" onclick="toggleMenu()">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav class="nav-links" id="menuNav">
+            <a href="index.html" class="nav-item">Beranda</a>
+            <a href="flora-fauna.html" class="nav-item">Koleksi Flora &amp; Satwa</a>
+            <a href="dokumenter.html" class="nav-item">Video Dokumenter</a>
+            <a href="kontribusi.html" class="btn-kontribusi" style="text-decoration:none;">Kontribusi</a>
+        </nav>
+    </header>
+
+    <!-- SITEMAP HTML HIERARKIS -->
+    <section class="sitemap-section" id="sitemap">
+        <div class="section-header center">
+            <span class="badge-sub">STRUKTUR NAVIGASI SITUS</span>
+            <h2>Peta Situs (Sitemap HTML)</h2>
+            <p>Daftar lengkap seluruh halaman, sub-bagian, dan arsip spesies pada portal Puspa &amp; Satwa Nusantara yang disusun secara hierarkis.</p>
+        </div>
+
+        <nav class="sitemap-card" aria-label="Sitemap HTML Puspa dan Satwa Nusantara">
+            <!-- LEVEL 0: ROOT -->
+            <div class="sitemap-root">
+                <span class="badge">Level 0 &bull; Root Portal</span>
+                <h3><a href="index.html">Puspa &amp; Satwa Nusantara (Beranda Utama)</a></h3>
+            </div>
+
+            <!-- LEVEL 1 -> LEVEL 2 -> LEVEL 3 (NESTED UL/LI) -->
+            <ul class="sitemap-tree">
+                <li class="sitemap-branch">
+                    <div class="sitemap-node">
+                        <span class="sitemap-level-tag">Level 1</span>
+                        <a href="index.html" class="sitemap-parent-link">Beranda</a>
+                    </div>
+                    <ul class="sitemap-sublist">
+                        <li><a href="index.html#beranda">Hero &amp; Slider Galeri Spesies Nusantara</a></li>
+                        <li><a href="index.html#sebaran-hayati">Penjelasan &amp; Peta Sebaran Flora Fauna (Asiatis, Peralihan, Australis)</a></li>
+                        <li><a href="index.html#taman-nasional">Taman Nasional Sebaran Flora &amp; Fauna</a></li>
+                    </ul>
+                </li>
+
+                <li class="sitemap-branch" id="daftar-spesies">
+                    <div class="sitemap-node">
+                        <span class="sitemap-level-tag">Level 1</span>
+                        <a href="flora-fauna.html" class="sitemap-parent-link">Koleksi Flora &amp; Satwa</a>
+                    </div>
+                    <ul class="sitemap-sublist">
+                        <li><a href="flora-fauna.html#katalog">Katalog, Pencarian &amp; Filter Spesies</a></li>
+                        <li>
+                            <span class="sitemap-group-label">Halaman Detail Spesies (Level 3)</span>
+                            <ul class="sitemap-sublist sitemap-leaf-list">
+                                <li><a href="detail.html?nama=Raflesia%20Arnoldi">Raflesia Arnoldi (Rafflesia arnoldii)</a></li>
+                                <li><a href="detail.html?nama=Komodo">Komodo (Varanus komodoensis)</a></li>
+                                <li><a href="detail.html?nama=Rasamala">Rasamala (Altingia excelsa)</a></li>
+                                <li><a href="detail.html?nama=Harimau%20Sumatra">Harimau Sumatra (Panthera tigris sumatrae)</a></li>
+                                <li><a href="detail.html?nama=Cendrawasih%20Kuning%20Besar">Cendrawasih Kuning Besar (Paradisaea apoda)</a></li>
+                                <li><a href="detail.html?nama=Anggrek%20Hitam">Anggrek Hitam (Coelogyne pandurata)</a></li>
+                                <li><a href="detail.html?nama=Burung%20Kasuari">Burung Kasuari (Casuarius casuarius)</a></li>
+                                <li><a href="detail.html?nama=Kantil">Kantil (Magnolia × alba)</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="sitemap-branch">
+                    <div class="sitemap-node">
+                        <span class="sitemap-level-tag">Level 1</span>
+                        <a href="dokumenter.html" class="sitemap-parent-link">Video Dokumenter &amp; Audio</a>
+                    </div>
+                    <ul class="sitemap-sublist">
+                        <li><a href="dokumenter.html#dokumenter">Video Dokumenter Utama &amp; 3 Klip Ekosistem (Sumatra, Wallacea, Papua)</a></li>
+                        <li><a href="dokumenter.html#audio-alam">Galeri Audio Nusantara &amp; Pemutar Audio Lokal</a></li>
+                    </ul>
+                </li>
+
+                <li class="sitemap-branch">
+                    <div class="sitemap-node">
+                        <span class="sitemap-level-tag">Level 1</span>
+                        <a href="kontribusi.html" class="sitemap-parent-link">Kontribusi</a>
+                    </div>
+                    <ul class="sitemap-sublist">
+                        <li><a href="kontribusi.html">Formulir Pengusulan &amp; Laporan Temuan Spesies</a></li>
+                    </ul>
+                </li>
+
+                <li class="sitemap-branch">
+                    <div class="sitemap-node">
+                        <span class="sitemap-level-tag">Utilitas</span>
+                        <a href="sitemap.html" class="sitemap-parent-link">Peta Situs (Sitemap HTML)</a>
+                    </div>
+                    <ul class="sitemap-sublist">
+                        <li><a href="sitemap.html#sitemap">Indeks Hierarki Seluruh Halaman Situs</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+    </section>
+
+    <!-- FOOTER DIMUAT OTOMATIS DARI footer.html -->
+    <div id="footer-placeholder"></div>
+
+    <script src="../js/script.js"></script>
+</body>
+
+</html>
