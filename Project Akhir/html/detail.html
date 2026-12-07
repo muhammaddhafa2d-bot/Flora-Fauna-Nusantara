@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Spesies - Puspa & Satwa Nusantara</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- NAVBAR (sama di semua halaman) -->
+    <header class="navbar" id="navbar">
+        <a class="logo" href="index.html" style="text-decoration:none;color:inherit;">
+            <img src="../image/Logo/logo.png" alt="Logo Puspa & Satwa Nusantara" class="logo-img">
+            <span>Puspa & Satwa Nusantara</span>
+        </a>
+
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Buka menu navigasi"
+            aria-expanded="false" aria-controls="menuNav" onclick="toggleMenu()">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav class="nav-links" id="menuNav">
+            <a href="index.html" class="nav-item">Beranda</a>
+            <a href="flora-fauna.html" class="nav-item active">Koleksi Flora & Satwa</a>
+            <a href="dokumenter.html" class="nav-item">Video Dokumenter</a>
+            <a href="kontribusi.html" class="btn-kontribusi" style="text-decoration:none;">Kontribusi</a>
+        </nav>
+    </header>
+
+<section class="detail-page-section">
+            <a class="btn-kembali" href="flora-fauna.html" style="text-decoration:none;">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></svg>
+                Kembali ke Katalog Spesies
+            </a>
+
+            <!-- KARTU UTAMA -->
+            <div class="detail-container-card">
+                <div class="detail-grid-top">
+                    <div class="detail-img-box">
+                        <img id="detGambar" src="" alt="Spesies">
+                        <span class="img-label img-label-kiri" id="detHabitat"></span>
+                        <span class="img-label img-label-kanan" id="detAsalGambar"></span>
+                    </div>
+                    <div class="detail-info-box">
+                        <div class="badge-group">
+                            <span class="badge-status" id="detStatusWrap"><svg class="ico" id="detStatusIkon" viewBox="0 0 24 24" aria-hidden="true"></svg><span id="detStatus">Dilindungi</span></span>
+                            <span class="badge-lokasi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></svg><span id="detLokasi">Nusa Tenggara Timur</span></span>
+                        </div>
+                        <div class="det-title-row">
+                            <h1 id="detNama">Nama Spesies</h1>
+                            <span class="det-subnama" id="detSubNama">(Subnama)</span>
+                        </div>
+                        <h4 id="detIlmiah" class="det-ilmiah">Nama Ilmiah</h4>
+                        <div id="detDeskripsi" class="det-desc-text"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- POIN UTAMA & KEUNIKAN -->
+            <div class="keunikan-section">
+                <span class="badge-sub">SEKILAS MENGENAL</span>
+                <h2>Poin Utama & Keunikan</h2>
+                <div class="keunikan-grid" id="detKeunikanGrid"></div>
+            </div>
+
+            <!-- SPESIES TERKAIT -->
+            <div class="terkait-section" id="detTerkaitSection">
+                <div class="terkait-head">
+                    <div>
+                        <span class="badge-sub">KEANEKARAGAMAN HAYATI</span>
+                        <h2 id="detTerkaitJudul">Spesies Satwa di Ekosistem Serupa</h2>
+                    </div>
+                    <p id="detTerkaitDesc"></p>
+                </div>
+                <div class="related-grid" id="detTerkaitGrid"></div>
+            </div>
+        </section>
+
+        <!-- FOOTER RINGKAS KHUSUS HALAMAN DETAIL -->
+        <footer class="footer-compact">
+            <div>
+                <h3>Puspa & Satwa Nusantara</h3>
+                <p>Mendokumentasikan kekayaan alam dan keanekaragaman hayati Indonesia.</p>
+            </div>
+            <p class="footer-compact-copy">© 2026 Puspa & Satwa Nusantara. Hak cipta dilindungi.</p>
+        </footer>
+
+    <script src="../js/script.js"></script>
+</body>
+
+</html>

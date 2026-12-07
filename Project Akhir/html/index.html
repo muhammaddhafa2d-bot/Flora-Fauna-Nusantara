@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beranda - Puspa & Satwa Nusantara</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- NAVBAR (sama di semua halaman) -->
+    <header class="navbar" id="navbar">
+        <a class="logo" href="index.html" style="text-decoration:none;color:inherit;">
+            <img src="../image/Logo/logo.png" alt="Logo Puspa & Satwa Nusantara" class="logo-img">
+            <span>Puspa & Satwa Nusantara</span>
+        </a>
+
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Buka menu navigasi"
+            aria-expanded="false" aria-controls="menuNav" onclick="toggleMenu()">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav class="nav-links" id="menuNav">
+            <a href="index.html" class="nav-item active">Beranda</a>
+            <a href="flora-fauna.html" class="nav-item">Koleksi Flora & Satwa</a>
+            <a href="dokumenter.html" class="nav-item">Video Dokumenter</a>
+            <a href="kontribusi.html" class="btn-kontribusi" style="text-decoration:none;">Kontribusi</a>
+        </nav>
+    </header>
+
+<!-- HERO SECTION (SLIDER GAMBAR DENGAN TOMBOL PANAH) -->
+        <section class="hero" id="beranda">
+            <div class="hero-text">
+                <span class="badge-sub">PORTAL KONSERVASI HAYATI NUSANTARA</span>
+                <h1>Mengenal Keanekaragaman Hayati Indonesia</h1>
+                <p>Eksplorasi ragam tumbuhan langka dan satwa endemik Nusantara yang dilindungi. Menjaga kekayaan alam
+                    pulau-pulau khatulistiwa demi generasi mendatang.</p>
+                <div class="hero-buttons">
+                    <a href="flora-fauna.html" class="btn-primary">Jelajahi Spesies</a>
+                    <a href="kontribusi.html" class="btn-secondary" style="text-decoration:none;display:inline-block;">Kirim Data Temuan</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <h3>17 Ribu+</h3>
+                        <p>Pulau Tropis</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>774 Ribu+</h3>
+                        <p>Fauna Nusantara</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>33 Ribu+</h3>
+                        <p>Flora Nusantara</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-image-card" onclick="bukaDetailDariHero()" onkeydown="handleHeroKeydown(event)" tabindex="0" role="button" aria-label="Buka halaman detail spesies dari slide ini" title="Klik untuk melihat detail spesies ini">
+                <div class="hero-badge-click">
+                    <svg class="ico-hint" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <span>Klik gambar untuk lihat detail</span>
+                </div>
+                <img id="heroSliderImg" src="" alt="Galeri Nusantara" class="slider-img">
+                <button class="slider-btn prev-btn" onclick="geserSlide(-1, event)" aria-label="Sebelumnya">&#10094;</button>
+                <button class="slider-btn next-btn" onclick="geserSlide(1, event)" aria-label="Selanjutnya">&#10095;</button>
+
+                <div class="card-caption">
+                    <div class="caption-top-row">
+                        <span class="tag" id="heroTag">ZONA KONSERVASI PRIORITAS</span>
+                        <span class="caption-cta">Lihat Detail &rarr;</span>
+                    </div>
+                    <h4 id="heroTitle">Taman Nasional Way Kambas</h4>
+                    <p id="heroDesc">Pusat perlindungan habitat megafauna terancam punah.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PENJELASAN FLORA & FAUNA NUSANTARA + PETA SEBARAN -->
+        <section class="sebaran-section" id="sebaran-hayati">
+            <div class="section-header center">
+                <span class="badge-sub">BIOGEOGRAFI NUSANTARA</span>
+                <h2>Penjelasan &amp; Peta Sebaran Flora Fauna Indonesia</h2>
+                <p>Keanekaragaman hayati Indonesia terbagi menjadi tiga wilayah sebaran utama yang dipisahkan oleh Garis Wallace dan Garis Weber, membentuk kekayaan flora dan fauna yang berbeda dari barat hingga timur.</p>
+            </div>
+
+            <!-- KARTU PETA SEBARAN INTERAKTIF -->
+            <div class="peta-card">
+                <div class="peta-toolbar">
+                    <div class="peta-tabs" role="tablist" aria-label="Filter zona pada peta sebaran">
+                        <button type="button" class="peta-tab active" data-zona="semua" onclick="pilihZonaPeta('semua')">Semua Zona</button>
+                        <button type="button" class="peta-tab" data-zona="asiatis" onclick="pilihZonaPeta('asiatis')">Zona Asiatis</button>
+                        <button type="button" class="peta-tab" data-zona="peralihan" onclick="pilihZonaPeta('peralihan')">Zona Peralihan (Wallacea)</button>
+                        <button type="button" class="peta-tab" data-zona="australis" onclick="pilihZonaPeta('australis')">Zona Australis</button>
+                    </div>
+                    <div class="peta-legend">
+                        <span class="legend-item"><i class="dot-asiatis"></i> Asiatis</span>
+                        <span class="legend-item"><i class="dot-peralihan"></i> Peralihan</span>
+                        <span class="legend-item"><i class="dot-australis"></i> Australis</span>
+                        <span class="legend-item"><i class="line-wallace"></i> Garis Wallace</span>
+                        <span class="legend-item"><i class="line-weber"></i> Garis Weber</span>
+                    </div>
+                </div>
+
+                <div class="peta-svg-wrap">
+                    <svg id="petaNusantara" viewBox="0 0 1000 410" role="img" aria-label="Peta Sebaran Flora dan Fauna Nusantara">
+                        <defs>
+                            <pattern id="oceanGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+                                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#dbe9e3" stroke-width="0.6" />
+                            </pattern>
+                        </defs>
+                        <!-- Latar Laut -->
+                        <rect width="1000" height="410" rx="14" fill="#eef6f2" />
+                        <rect width="1000" height="410" rx="14" fill="url(#oceanGrid)" />
+
+                        <!-- Garis Khatulistiwa (0°) -->
+                        <line x1="20" y1="160" x2="980" y2="160" stroke="#9ec4b4" stroke-width="1" stroke-dasharray="4 6" />
+                        <text x="32" y="152" class="map-grid-label">Khatulistiwa (0°)</text>
+
+                        <!-- ZONA ASIATIS (PAPARAN SUNDA): SUMATRA, JAWA, BALI, KALIMANTAN -->
+                        <g class="map-zone zone-asiatis" data-zona="asiatis" onclick="pilihZonaPeta('asiatis')">
+                            <!-- Sumatra -->
+                            <path d="M 44 52 L 68 58 L 105 84 L 146 112 L 194 142 L 218 178 L 238 206 L 252 246 L 246 276 L 222 268 L 185 242 L 154 202 L 122 152 L 94 114 L 58 80 Z" />
+                            <!-- Bangka & Belitung -->
+                            <path d="M 248 198 L 265 202 L 262 218 L 246 212 Z" />
+                            <path d="M 282 214 L 298 216 L 294 230 L 280 226 Z" />
+                            <!-- Jawa & Madura -->
+                            <path d="M 241 294 L 285 282 L 336 294 L 385 304 L 418 320 L 414 334 L 372 330 L 315 318 L 265 308 L 240 304 Z" />
+                            <path d="M 388 296 L 414 297 L 412 305 L 388 304 Z" />
+                            <!-- Bali -->
+                            <path d="M 424 322 L 442 324 L 440 335 L 424 332 Z" />
+                            <!-- Kalimantan -->
+                            <path d="M 314 134 L 352 114 L 392 94 L 442 74 L 486 78 L 484 102 L 508 136 L 484 156 L 466 194 L 442 226 L 408 232 L 368 228 L 334 204 L 318 166 Z" />
+                            <text x="142" y="192" class="map-island-label">Sumatra</text>
+                            <text x="328" y="344" class="map-island-label">Jawa &amp; Bali</text>
+                            <text x="405" y="168" class="map-island-label">Kalimantan</text>
+                        </g>
+
+                        <!-- ZONA PERALIHAN (WALLACEA): SULAWESI, NUSA TENGGARA, MALUKU BARAT -->
+                        <g class="map-zone zone-peralihan" data-zona="peralihan" onclick="pilihZonaPeta('peralihan')">
+                            <!-- Sulawesi -->
+                            <path d="M 516 144 L 548 138 L 584 148 L 626 124 L 632 138 L 594 158 L 552 152 L 538 174 L 588 176 L 596 190 L 550 194 L 554 218 L 584 242 L 570 258 L 548 232 L 536 254 L 516 272 L 506 258 L 518 228 L 504 202 L 518 174 Z" />
+                            <!-- Lombok, Sumbawa, Komodo, Flores, Sumba, Timor -->
+                            <path d="M 452 325 L 466 326 L 464 338 L 450 336 Z" />
+                            <path d="M 472 325 L 506 326 L 504 338 L 472 336 Z" />
+                            <path d="M 512 328 L 524 328 L 522 336 L 512 336 Z" />
+                            <path d="M 530 326 L 584 322 L 582 335 L 530 336 Z" />
+                            <path d="M 516 350 L 542 352 L 538 364 L 514 360 Z" />
+                            <path d="M 598 352 L 644 334 L 648 348 L 604 364 Z" />
+                            <text x="556" y="212" class="map-island-label">Sulawesi</text>
+                            <text x="536" y="378" class="map-island-label">Nusa Tenggara</text>
+                        </g>
+
+                        <!-- ZONA AUSTRALIS (PAPARAN SAHUL): MALUKU TIMUR & PAPUA -->
+                        <g class="map-zone zone-australis" data-zona="australis" onclick="pilihZonaPeta('australis')">
+                            <!-- Halmahera -->
+                            <path d="M 672 124 L 692 118 L 686 144 L 702 154 L 684 162 L 678 182 L 666 164 L 674 144 Z" />
+                            <!-- Buru & Seram -->
+                            <path d="M 646 222 L 668 224 L 666 238 L 646 234 Z" />
+                            <path d="M 678 218 L 724 222 L 722 234 L 678 232 Z" />
+                            <!-- Kepulauan Aru -->
+                            <path d="M 804 274 L 818 274 L 816 294 L 802 290 Z" />
+                            <!-- Papua -->
+                            <path d="M 744 176 L 798 172 L 812 192 L 832 216 L 876 202 L 934 210 L 934 334 L 904 330 L 882 308 L 848 258 L 804 236 L 772 222 L 752 204 Z" />
+                            <text x="688" y="204" class="map-island-label">Maluku</text>
+                            <text x="858" y="264" class="map-island-label">Papua</text>
+                        </g>
+
+                        <!-- GARIS WALLACE & GARIS WEBER -->
+                        <path d="M 498 52 Q 492 185 447 372" fill="none" stroke="#c94a38" stroke-width="2.5" stroke-dasharray="7 5" />
+                        <text x="454" y="64" class="map-line-label wallace-label">Garis Wallace</text>
+
+                        <path d="M 642 54 Q 630 195 660 374" fill="none" stroke="#1d6fa5" stroke-width="2.5" stroke-dasharray="7 5" />
+                        <text x="648" y="64" class="map-line-label weber-label">Garis Weber</text>
+
+                        <!-- PIN LOKASI TAMAN NASIONAL -->
+                        <g class="map-pin" onclick="sorotTamanNasional('Taman Nasional Gunung Leuser')">
+                            <circle cx="88" cy="78" r="6" />
+                            <title>TN Gunung Leuser (Sumatra)</title>
+                        </g>
+                        <g class="map-pin" onclick="sorotTamanNasional('Taman Nasional Tanjung Puting')">
+                            <circle cx="376" cy="218" r="6" />
+                            <title>TN Tanjung Puting (Kalimantan)</title>
+                        </g>
+                        <g class="map-pin" onclick="sorotTamanNasional('Taman Nasional Lore Lindu')">
+                            <circle cx="526" cy="186" r="6" />
+                            <title>TN Lore Lindu (Sulawesi)</title>
+                        </g>
+                        <g class="map-pin" onclick="sorotTamanNasional('Taman Nasional Komodo')">
+                            <circle cx="518" cy="332" r="6" />
+                            <title>TN Komodo (NTT)</title>
+                        </g>
+                        <g class="map-pin" onclick="sorotTamanNasional('Taman Nasional Lorentz')">
+                            <circle cx="868" cy="242" r="6" />
+                            <title>TN Lorentz (Papua)</title>
+                        </g>
+                        <g class="map-pin" onclick="sorotTamanNasional('Taman Nasional Wasur')">
+                            <circle cx="922" cy="322" r="6" />
+                            <title>TN Wasur (Papua)</title>
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- INFO RINGKAS ZONA YANG DIPILIH -->
+                <div class="peta-info-banner" id="petaInfoBanner">
+                    <strong id="petaInfoJudul">3 Zona Biogeografi Nusantara</strong>
+                    <p id="petaInfoTeks">Klik salah satu wilayah pada peta atau pilih tab zona di atas untuk melihat ciri khas flora, fauna, dan pembagian garis sebarannya.</p>
+                </div>
+            </div>
+
+            <!-- 3 KARTU PENJELASAN ZONA FLORA & FAUNA -->
+            <div class="zona-grid">
+                <article class="zona-card" data-zona="asiatis" onclick="pilihZonaPeta('asiatis')">
+                    <span class="badge zona-badge-asiatis">Barat Garis Wallace</span>
+                    <h3>Zona Asiatis (Paparan Sunda)</h3>
+                    <p>Meliputi Sumatra, Jawa, Bali, dan Kalimantan. Didominasi hutan hujan tropis berkanopi rapat dengan pohon berukuran raksasa.</p>
+                    <ul class="zona-list">
+                        <li><strong>Flora:</strong> Rafflesia arnoldii, Anggrek Hitam, Meranti, Rasamala.</li>
+                        <li><strong>Fauna:</strong> Harimau Sumatra, Orangutan, Badak Jawa, Gajah Sumatra.</li>
+                    </ul>
+                </article>
+
+                <article class="zona-card" data-zona="peralihan" onclick="pilihZonaPeta('peralihan')">
+                    <span class="badge zona-badge-peralihan">Antara Wallace &amp; Weber</span>
+                    <h3>Zona Peralihan (Wallacea)</h3>
+                    <p>Meliputi Sulawesi dan Kepulauan Nusa Tenggara. Wilayah pulau terisolasi dengan tingkat endemisitas satwa tertinggi di Indonesia.</p>
+                    <ul class="zona-list">
+                        <li><strong>Flora:</strong> Lontar, Cendana, Eboni Sulawesi, Kayu Besi.</li>
+                        <li><strong>Fauna:</strong> Komodo, Anoa, Babirusa, Burung Maleo, Tarsius.</li>
+                    </ul>
+                </article>
+
+                <article class="zona-card" data-zona="australis" onclick="pilihZonaPeta('australis')">
+                    <span class="badge zona-badge-australis">Timur Garis Weber</span>
+                    <h3>Zona Australis (Paparan Sahul)</h3>
+                    <p>Meliputi Papua dan sebagian kepulauan Maluku. Berkarakteristik hutan dataran rendah, rawa sagu, hingga padang sabana dan pegunungan tinggi.</p>
+                    <ul class="zona-list">
+                        <li><strong>Flora:</strong> Matoa, Sagu, Kayu Putih (Eucalyptus), Nipah.</li>
+                        <li><strong>Fauna:</strong> Cendrawasih, Kasuari, Kanguru Pohon, Kuskus.</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <!-- TAMAN NASIONAL SEBARAN FLORA & FAUNA (DESAIN SAMA SEPERTI HALAMAN FLORA & FAUNA) -->
+        <section class="katalog-section" id="taman-nasional">
+            <div class="section-header">
+                <span class="badge-sub">KAWASAN KONSERVASI HAYATI</span>
+                <h2>Taman Nasional Sebaran Flora &amp; Fauna</h2>
+                <p>Jelajahi taman nasional utama di setiap zona biogeografi yang menjadi benteng perlindungan flora langka dan satwa endemik Nusantara.</p>
+            </div>
+
+            <!-- SEARCH & DROPDOWN FILTER DALAM SATU KOTAK (SAMA DENGAN FLORA-FAUNA.HTML) -->
+            <div class="filter-wrapper-box">
+                <input type="text" class="search-input-box" id="pencarianTN"
+                    placeholder="Cari nama taman nasional, zona, atau spesies..." oninput="tampilkanTamanNasional()">
+
+                <div class="dropdown-side-group">
+                    <select id="filterZonaTN" class="filter-dropdown-box" onchange="tampilkanTamanNasional()">
+                        <option value="Semua">Semua Zona Sebaran</option>
+                        <option value="Asiatis">Zona Asiatis (Paparan Sunda)</option>
+                        <option value="Peralihan">Zona Peralihan (Wallacea)</option>
+                        <option value="Australis">Zona Australis (Paparan Sahul)</option>
+                    </select>
+
+                    <select id="filterPulauTN" class="filter-dropdown-box" onchange="tampilkanTamanNasional()">
+                        <option value="Semua">Semua Wilayah / Pulau</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- GRID KARTU TAMAN NASIONAL -->
+            <div class="flora-grid" id="daftar-taman-nasional"></div>
+        </section>
+
+    <!-- MODAL DETAIL TAMAN NASIONAL -->
+    <div class="modal" id="modalTN" onclick="tutupModalTNLuar(event)">
+        <div class="modal-content tn-modal-content">
+            <button type="button" class="tutup" onclick="tutupModalTN()" aria-label="Tutup detail">&times;</button>
+            <img id="tnModalImg" src="" alt="Taman Nasional" class="tn-modal-img">
+            <div class="tn-modal-body">
+                <div class="badge-group">
+                    <span class="badge" id="tnModalZona"></span>
+                    <span class="badge" id="tnModalLokasi" style="background: #eef4f1; color: #5a6b60;"></span>
+                </div>
+                <h3 id="tnModalNama"></h3>
+                <p id="tnModalDesc" class="tn-modal-desc"></p>
+                <div class="tn-modal-meta">
+                    <div>
+                        <strong>Flora Utama:</strong>
+                        <span id="tnModalFlora"></span>
+                    </div>
+                    <div>
+                        <strong>Fauna Utama:</strong>
+                        <span id="tnModalFauna"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER DIMUAT OTOMATIS DARI footer.html -->
+    <div id="footer-placeholder"></div>
+
+    <script src="../js/script.js"></script>
+</body>
+
+</html>

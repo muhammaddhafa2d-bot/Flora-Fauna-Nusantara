@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontribusi - Puspa & Satwa Nusantara</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- NAVBAR (sama di semua halaman) -->
+    <header class="navbar" id="navbar">
+        <a class="logo" href="index.html" style="text-decoration:none;color:inherit;">
+            <img src="../image/Logo/logo.png" alt="Logo Puspa & Satwa Nusantara" class="logo-img">
+            <span>Puspa & Satwa Nusantara</span>
+        </a>
+
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Buka menu navigasi"
+            aria-expanded="false" aria-controls="menuNav" onclick="toggleMenu()">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav class="nav-links" id="menuNav">
+            <a href="index.html" class="nav-item">Beranda</a>
+            <a href="flora-fauna.html" class="nav-item">Koleksi Flora & Satwa</a>
+            <a href="dokumenter.html" class="nav-item">Video Dokumenter</a>
+            <a href="kontribusi.html" class="btn-kontribusi active" style="text-decoration:none;">Kontribusi</a>
+        </nav>
+    </header>
+
+<section class="form-section">
+            <div class="section-header center">
+                <span class="badge-sub">PARTISIPASI PUBLIK</span>
+                <h2>Formulir Pengusulan & Laporan Spesies</h2>
+                <p>Temukan flora atau fauna unik di sekitar Anda? Laporkan untuk diverifikasi kurator dan dicatat dalam
+                    basis data penelitian biodiversitas nasional.</p>
+            </div>
+
+            <div class="form-card">
+                <form id="formLaporan" onsubmit="submitForm(event)" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label for="namaPelapor">Nama Lengkap Pelapor *</label>
+                        <input type="text" id="namaPelapor" placeholder="Contoh: Budi Prasetyo" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="namaSpesies">Nama Spesies / Temuan *</label>
+                            <input type="text" id="namaSpesies" placeholder="Contoh: Burung Jalak Bali, Kantong Semar"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label for="kategoriSpesies">Kategori Spesies *</label>
+                            <select id="kategoriSpesies" required>
+                                <option value="" disabled selected>Pilih Kategori...</option>
+                                <option value="Flora Langka">Flora Langka</option>
+                                <option value="Satwa Endemik">Satwa Endemik</option>
+                                <option value="Kritis / Dilindungi">Kritis / Dilindungi</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lokasiTemuan">Lokasi Penemuan (Provinsi / Wilayah) *</label>
+                        <input type="text" id="lokasiTemuan" placeholder="Contoh: Taman Nasional Alas Purwo, Jawa Timur"
+                            required>
+                    </div>
+
+                    <!-- INPUT UPLOAD GAMBAR / FOTO TEMUAN (DI BAWAH LOKASI PENEMUAN) -->
+                    <div class="form-group">
+                        <label for="fotoTemuan">Foto Dokumentasi Temuan Spesies</label>
+                        <label for="fotoTemuan" class="upload-area" id="uploadArea">
+                            <input type="file" id="fotoTemuan" name="fotoTemuan" accept="image/png, image/jpeg, image/jpg, image/webp" onchange="previewFotoTemuan(event)">
+                            <div class="upload-placeholder" id="uploadPlaceholder">
+                                <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                    <polyline points="17 8 12 3 7 8"/>
+                                    <line x1="12" y1="3" x2="12" y2="15"/>
+                                </svg>
+                                <span class="upload-title">Pilih foto atau seret ke sini</span>
+                                <span class="upload-sub">Format: JPG, PNG, WEBP (Maksimal 2 MB)</span>
+                            </div>
+                            <div class="upload-preview" id="uploadPreview" style="display: none;">
+                                <img id="previewImg" src="" alt="Pratinjau Foto Temuan">
+                                <div class="preview-info">
+                                    <span id="previewNamaFile" class="preview-nama"></span>
+                                    <span id="previewUkuranFile" class="preview-ukuran"></span>
+                                    <button type="button" class="btn-hapus-foto" onclick="hapusFotoTemuan(event)">✕ Hapus Foto</button>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="catatanSingkat">Catatan Singkat & Ciri Fisik</label>
+                        <textarea id="catatanSingkat" rows="4"
+                            placeholder="Jelaskan kondisi penemuan, perkiraan jumlah, atau ciri visual khusus..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-submit">▷ Kirim Laporan Temuan</button>
+                </form>
+            </div>
+        </section>
+
+    <!-- FOOTER DIMUAT OTOMATIS DARI footer.html -->
+    <div id="footer-placeholder"></div>
+
+    <script src="../js/script.js"></script>
+</body>
+
+</html>

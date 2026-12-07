@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Dokumenter - Puspa & Satwa Nusantara</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- NAVBAR (sama di semua halaman) -->
+    <header class="navbar" id="navbar">
+        <a class="logo" href="index.html" style="text-decoration:none;color:inherit;">
+            <img src="../image/Logo/logo.png" alt="Logo Puspa & Satwa Nusantara" class="logo-img">
+            <span>Puspa & Satwa Nusantara</span>
+        </a>
+
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Buka menu navigasi"
+            aria-expanded="false" aria-controls="menuNav" onclick="toggleMenu()">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav class="nav-links" id="menuNav">
+            <a href="index.html" class="nav-item">Beranda</a>
+            <a href="flora-fauna.html" class="nav-item">Koleksi Flora & Satwa</a>
+            <a href="dokumenter.html" class="nav-item active">Video Dokumenter</a>
+            <a href="kontribusi.html" class="btn-kontribusi" style="text-decoration:none;">Kontribusi</a>
+        </nav>
+    </header>
+
+<!-- DOKUMENTER -->
+        <!-- Bagian Tampilan Utama / Section Dokumenter -->
+        <section class="dokumenter-section" id="dokumenter">
+            <div class="section-header center">
+                <span class="badge-sub">DOKUMENTER LAPANGAN</span>
+                <h2>Dokumenter Alam & Ekosistem</h2>
+                <p>Saksikan sekilas keindahan habitat hutan hujan tropis Indonesia, dari kanopi pegunungan hingga
+                    kehidupan satwa liar yang tersembunyi.</p>
+            </div>
+
+            <!-- Kotak Thumbnail Utama yang bisa diklik untuk memicu fungsi putarVideo() -->
+            <div class="video-card" onclick="putarVideo()"
+                style="cursor: pointer; max-width: 800px; margin: 0 auto; position: relative; border-radius: 8px; overflow: hidden; background: #000;">
+                <!-- Ganti src di bawah dengan gambar poster/thumbnail lokal Anda, misal: images/poster.jpg -->
+                <img src="../vidio/Jejak.jpg" alt="Thumbnail Video"
+                    style="width: 100%; display: block; opacity: 0.8;">
+
+                <div class="play-overlay"
+                    style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; color: white;">
+                    <button class="play-btn"
+                        style="font-size: 2rem; background: rgba(0,0,0,0.6); color: white; border: none; border-radius: 50%; width: 60px; height: 60px; cursor: pointer;">▶</button>
+                    <h3 style="margin-top: 10px;">Jejak Rimba Tersembunyi Kalimantan</h3>
+                    <p style="font-size: 0.85rem; opacity: 0.8; margin-top: 4px;">Klik untuk memutar video dokumenter
+                    </p>
+                </div>
+            </div>
+
+            <!-- 3 VIDEO DOKUMENTER TAMBAHAN (KIRI, TENGAH, KANAN - HTML LANGSUNG PUTAR) -->
+            <div class="video-sub-header">
+                <span class="badge-sub">KOLEKSI KLIP DOKUMENTER</span>
+                <h3>Jelajah Ekosistem Dari Barat ke Timur</h3>
+                <p>Klik tombol putar pada masing-masing video untuk memutarnya langsung di halaman ini.</p>
+            </div>
+
+            <div class="video-grid-3">
+                <!-- VIDEO 1 (KIRI) -->
+                <article class="video-item-card">
+                    <div class="video-player-wrap">
+                        <!-- Ganti src di bawah dengan path file video .mp4 milik Anda -->
+                        <video class="html-video-player" controls preload="metadata" poster="../image/Logo/Harimau.jpg"
+                            onplay="this.nextElementSibling.style.display='none'"
+                            onended="this.nextElementSibling.style.display='flex'">
+                            <source src="../vidio/sumatra.mp4" type="video/mp4">
+                            Browser Anda tidak mendukung pemutar video HTML5.
+                        </video>
+                        <button type="button" class="video-overlay-play" aria-label="Putar video Rimba Sumatra"
+                            onclick="this.previousElementSibling.play()">
+                            <span>&#9654;</span>
+                        </button>
+                    </div>
+                    <div class="video-item-body">
+                        <span class="badge">Zona Asiatis &bull; Sumatra</span>
+                        <h4>Rimba Sumatra &amp; Harimau Terakhir</h4>
+                        <p>Menyusuri lebatnya hutan hujan dataran rendah Sumatra yang menjadi rumah bagi harimau dan rafflesia.</p>
+                    </div>
+                </article>
+
+                <!-- VIDEO 2 (TENGAH) -->
+                <article class="video-item-card">
+                    <div class="video-player-wrap">
+                        <!-- Ganti src di bawah dengan path file video .mp4 milik Anda -->
+                        <video class="html-video-player" controls preload="metadata" poster="../image/Logo/Komodo.jpg"
+                            onplay="this.nextElementSibling.style.display='none'"
+                            onended="this.nextElementSibling.style.display='flex'">
+                            <source src="../vidio/komodo.mp4" type="video/mp4">
+                            Browser Anda tidak mendukung pemutar video HTML5.
+                        </video>
+                        <button type="button" class="video-overlay-play" aria-label="Putar video Savana Wallacea"
+                            onclick="this.previousElementSibling.play()">
+                            <span>&#9654;</span>
+                        </button>
+                    </div>
+                    <div class="video-item-body">
+                        <span class="badge">Zona Peralihan &bull; Wallacea</span>
+                        <h4>Savana Purba Kepulauan Komodo</h4>
+                        <p>Mengamati kehidupan biawak purba raksasa dan keunikan ekosistem pulau-pulau kering Nusa Tenggara.</p>
+                    </div>
+                </article>
+
+                <!-- VIDEO 3 (KANAN) -->
+                <article class="video-item-card">
+                    <div class="video-player-wrap">
+                        <!-- Ganti src di bawah dengan path file video .mp4 milik Anda -->
+                        <video class="html-video-player" controls preload="metadata" poster="../image/fauna/Cendrawasih.jpg"
+                            onplay="this.nextElementSibling.style.display='none'"
+                            onended="this.nextElementSibling.style.display='flex'">
+                            <source src="../vidio/cendrawasih.mp4" type="video/mp4">
+                            Browser Anda tidak mendukung pemutar video HTML5.
+                        </video>
+                        <button type="button" class="video-overlay-play" aria-label="Putar video Hutan Papua"
+                            onclick="this.previousElementSibling.play()">
+                            <span>&#9654;</span>
+                        </button>
+                    </div>
+                    <div class="video-item-body">
+                        <span class="badge">Zona Australis &bull; Papua</span>
+                        <h4>Pesona Cendrawasih di Rimba Papua</h4>
+                        <p>Mengintip tarian burung surga dan kemegahan hutan tropis Papua hingga pegunungan Lorentz.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- BAGIAN AUDIO ALAM NUSANTARA (DI BAWAH 3 VIDEO DOKUMENTER) -->
+        <section class="audio-section" id="audio-alam">
+            <div class="section-header center">
+                <span class="badge-sub">REKAMAN SUARA ALAM</span>
+                <h2>Galeri Audio Nusantara</h2>
+                <p>Dengarkan rekaman suara hutan tropis dan satwa endemik Indonesia, atau masukkan file audio Anda sendiri untuk diputar langsung.</p>
+            </div>
+
+            <!-- DAFTAR SLOT AUDIO HTML (BISA DIGANTI SRC FILE AUDIO SENDIRI) -->
+            <div class="audio-grid">
+                <article class="audio-card">
+                    <div class="audio-card-head">
+                        <div class="audio-icon-box" aria-hidden="true">
+                            <svg class="ico" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                        </div>
+                        <div>
+                            <span class="badge">Audio 1 &bull; Kalimantan</span>
+                            <h4>Suasana Pagi Hutan Hujan</h4>
+                        </div>
+                    </div>
+                    <p class="audio-desc">Rekaman suara embun pagi, gemericik sungai, dan seruan owa di kanopi Kalimantan.</p>
+                    <!-- Masukkan file audio Anda (mis. ../audio/hutan-kalimantan.mp3) di bawah ini -->
+                    <audio class="html-audio-player" controls preload="metadata">
+                        <source src="../audio/kalimantan.mp3" type="audio/mpeg">
+                        Browser Anda tidak mendukung pemutar audio HTML5.
+                    </audio>
+                </article>
+
+                <article class="audio-card">
+                    <div class="audio-card-head">
+                        <div class="audio-icon-box" aria-hidden="true">
+                            <svg class="ico" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+                        </div>
+                        <div>
+                            <span class="badge">Audio 2 &bull; Papua</span>
+                            <h4>Kicau Burung Surga Cendrawasih</h4>
+                        </div>
+                    </div>
+                    <p class="audio-desc">Panggilan khas burung cendrawasih jantan di dataran rendah hutan hujan Papua.</p>
+                    <!-- Masukkan file audio Anda (mis. ../audio/kicau-cendrawasih.mp3) di bawah ini -->
+                    <audio class="html-audio-player" controls preload="metadata">
+                        <source src="../audio/cendrawasih.mp3" type="audio/mpeg">
+                        Browser Anda tidak mendukung pemutar audio HTML5.
+                    </audio>
+                </article>
+
+                <article class="audio-card">
+                    <div class="audio-card-head">
+                        <div class="audio-icon-box" aria-hidden="true">
+                            <svg class="ico" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                        </div>
+                        <div>
+                            <span class="badge">Audio 3 &bull; Sumatra</span>
+                            <h4>Harmoni Rimba Gunung Leuser</h4>
+                        </div>
+                    </div>
+                    <p class="audio-desc">Rekaman suara alam pegunungan Sumatra saat senja menjelang di kawasan Taman Nasional.</p>
+                    <!-- Masukkan file audio Anda (mis. ../audio/rimba-leuser.mp3) di bawah ini -->
+                    <audio class="html-audio-player" controls preload="metadata">
+                        <source src="../audio/leuser.mp3" type="audio/mpeg">
+                        Browser Anda tidak mendukung pemutar audio HTML5.
+                    </audio>
+                </article>
+            </div>
+
+            <!-- KOTAK MASUKKAN & PUTAR FILE AUDIO SENDIRI LANGSUNG DI HALAMAN -->
+            <div class="audio-upload-box">
+                <div class="audio-upload-info">
+                    <span class="badge-sub">PEMUTAR AUDIO PRIBADI</span>
+                    <h3>Masukkan Audio Anda Sendiri</h3>
+                    <p>Pilih file audio dari perangkat Anda (MP3, WAV, OGG, atau M4A) untuk langsung diputar dan ditambahkan ke daftar putar halaman ini.</p>
+                </div>
+
+                <div class="audio-upload-controls">
+                    <input type="text" id="judulAudioLokal" class="search-input-box"
+                        placeholder="Judul rekaman audio (opsional, misal: Suara Burung Hutan)...">
+                    <label for="inputAudioLokal" class="audio-file-label">
+                        <input type="file" id="inputAudioLokal" accept="audio/*" onchange="tambahAudioLokal(event)">
+                        <span>+ Pilih File Audio</span>
+                    </label>
+                </div>
+
+                <div id="daftarAudioLokal" class="audio-local-list"></div>
+            </div>
+        </section>
+
+        
+<!-- MODAL PEMUTAR VIDEO DOKUMENTER -->
+    <div class="modal" id="modalVideo" onclick="tutupVideoLuar(event)">
+        <div class="modal-content video-modal-content">
+            <button class="tutup" onclick="tutupVideo()">&times;</button>
+            <div class="video-container-wrapper" style="padding: 10px; background: #000;">
+                <video id="playerVideoLokal" controls
+                    style="width: 100%; max-height: 480px; display: none; border-radius: 8px;">
+                    <source id="videoSource" src="" type="video/mp4">
+                    Browser Anda tidak mendukung pemutar video.
+                </video>
+                <iframe id="videoIframe" width="100%" height="400" src="" title="Video Dokumenter" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen style="display: none; border-radius: 8px;"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER DIMUAT OTOMATIS DARI footer.html -->
+    <div id="footer-placeholder"></div>
+
+    <script src="../js/script.js"></script>
+</body>
+
+</html>
