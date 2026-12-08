@@ -39,21 +39,21 @@ document.addEventListener("DOMContentLoaded", function() {
 
 const slidesHero = [
     {
-        gambar: "../image/Logo/Raflesia.jpg",
+        gambar: "image/Logo/Raflesia.jpg",
         tag: "FLORA ENDEMIK NUSANTARA",
         judul: "Tumbuhan Parasit Rafflesia Arnoldi",
         deskripsi: "Tumbuhan parasit terbesar di dunia yang ditemukan di hutan hujan tropis Indonesia.",
         spesies: "Raflesia Arnoldi"
     },
     {
-        gambar: "../image/Logo/Komodo.jpg",
+        gambar: "image/Logo/Komodo.jpg",
         tag: "FAUNA ENDEMIK NUSANTARA",
         judul: "Komodo, Kadal Raksasa Purba",
         deskripsi: "Kadal raksasa purba yang hidup di kepulauan Nusa Tenggara.",
         spesies: "Komodo"
     },
     {
-        gambar: "../image/Logo/Harimau.jpg",
+        gambar: "image/Logo/Harimau.jpg",
         tag: "FAUNA TERANCAM PUNAH",
         judul: "Harimau Sumatra, Raja Hutan Terakhir",
         deskripsi: "Subspesies harimau endemik yang berjuang bertahan hidup di belantara Sumatra.",
@@ -164,7 +164,7 @@ function handleHeroKeydown(e) {
 
 const KELOLA_VIDEO = {
     tipe: "lokal", // Ubah ke "lokal" jika menggunakan file video .mp4 Anda
-    sumberLokal: "../vidio/video.mp4", 
+    sumberLokal: "vidio/video.mp4", 
     sumberYoutube: "https://youtu.be/UuFiLwMd1lQ" 
 };
 
@@ -229,7 +229,7 @@ const dataSpesies = [
         status: "Dilindungi (Langka)",
         habitat: "Hutan Hujan Sumatra",
         peran: "Flora Parasit Endemik Nusantara",
-        gambar: "../image/flora/Raflesia.jpg", // Sesuaikan path folder gambar Anda
+        gambar: "image/flora/Raflesia.jpg", // Sesuaikan path folder gambar Anda
         deskripsi: "Rafflesia arnoldii terkenal sebagai bunga tunggal terbesar di dunia yang tumbuh tanpa memiliki daun, batang, maupun akar sejati. Tumbuhan ini hidup secara parasit pada tumbuhan merambat (tenda liana).",
         deskripsi2: "Saat mekar sempurna, bunga ini memancarkan aroma khas menyerupai bangkai untuk menarik lalat dan serangga penyerbuk. Keunikannya menjadikan Raflesia sebagai salah satu ikon botani paling dilindungi di Indonesia.",
         keunikan: [
@@ -248,7 +248,7 @@ const dataSpesies = [
         status: "Dilindungi (Terancam Punah)",
         habitat: "Habitat Asli TN Komodo",
         peran: "Predator Puncak Savana",
-        gambar: "../image/fauna/Komodo.jpg",
+        gambar: "image/fauna/Komodo.jpg",
         deskripsi: "Komodo adalah spesies kadal terbesar dan terberat yang masih hidup di muka bumi. Hewan purba asli Indonesia ini merupakan predator puncak di habitat aslinya, mendiami savana dan pesisir pulau-pulau di Nusa Tenggara Timur seperti Pulau Komodo, Rinca, dan Flores.",
         deskripsi2: "Dikenal karena kemampuan adaptasinya yang luar biasa, komodo berburu dengan mengandalkan kesabaran, kamuflase alami, serta gigitan berdaya racun tinggi yang melemahkan mangsanya sebelum disantap perlahan.",
         keunikan: [
@@ -267,7 +267,7 @@ const dataSpesies = [
         status: "Dilindungi",
         habitat: "Hutan Pegunungan Jawa Barat",
         peran: "Pohon Raksasa Hutan Pegunungan",
-        gambar: "../image/flora/Rasamala.jpg",
+        gambar: "image/flora/Rasamala.jpg",
         deskripsi: "Rasamala merupakan pohon hutan berukuran sangat besar yang tumbuh di kawasan pegunungan lembap. Pohon ini menjadi ciri khas ekosistem hutan pegunungan tinggi di Jawa Barat.",
         deskripsi2: "Batangnya yang lurus dan kokoh menjadikannya salah satu penyusun utama kanopi hutan. Selain bernilai ekologis, rasamala juga sejak lama dimanfaatkan masyarakat sebagai bahan bangunan dan menghasilkan getah beraroma khas.",
         keunikan: [
@@ -286,7 +286,7 @@ const dataSpesies = [
         status: "Kritis (Terancam Punah)",
         habitat: "Hutan Hujan & Pegunungan Sumatra",
         peran: "Predator Puncak Ekosistem",
-        gambar: "../image/fauna/Harimau.jpg",
+        gambar: "image/fauna/Harimau.jpg",
         deskripsi: "Subspesies harimau terakhir yang tersisa di Indonesia. Dikenal dengan loreng yang rapat dan warna oranye tua yang sangat khas.",
         deskripsi2: "Sebagai predator puncak, Harimau Sumatra berperan penting dalam menjaga keseimbangan populasi satwa di ekosistem hutan hujan. Satwa ini menghadapi ancaman serius dari perburuan liar dan hilangnya habitat asli.",
         keunikan: [
@@ -305,7 +305,7 @@ const dataSpesies = [
         status: "Dilindungi (Rentan)",
         habitat: "Hutan Dataran Rendah Papua",
         peran: "Burung Surga Indonesia Timur",
-        gambar: "../image/fauna/Cendrawasih.jpg",
+        gambar: "image/fauna/Cendrawasih.jpg",
         deskripsi: "Dikenal sebagai burung surga dengan bulu ekor hiasan yang spektakuler. Menjadi salah satu ikon keanekaragaman fauna Indonesia timur.",
         deskripsi2: "Cendrawasih jantan berkumpul di dahan-dahan tertentu untuk memamerkan bulu hiasnya kepada betina. Pemandangan ini menjadikannya salah satu satwa paling dicari para pengamat burung, sekaligus satwa yang dilindungi dari perburuan.",
         keunikan: [
@@ -324,7 +324,7 @@ const dataSpesies = [
         status: "Dilindungi",
         habitat: "Hutan Hujan Kalimantan",
         peran: "Anggrek Endemik Kalimantan",
-        gambar: "../image/flora/AnggrekHitam.jpg",
+        gambar: "image/flora/AnggrekHitam.jpg",
         deskripsi: "Anggrek hitam merupakan anggrek epifit yang dikenal dengan bagian bibir bunganya yang berwarna gelap pekat. Tumbuhan ini menjadi flora identitas khas Kalimantan.",
         deskripsi2: "Keindahannya membuat anggrek hitam banyak diburu, sementara hutan tempat ia tumbuh terus menyusut. Karena itu spesies ini dilindungi dan menjadi salah satu simbol upaya pelestarian flora Kalimantan.",
         keunikan: [
@@ -344,7 +344,7 @@ const dataSpesies = [
         status: "Dilindungi (Rentan)",
         habitat: "Hutan Hujan Dataran Rendah Papua",
         peran: "Penyebar Biji Utama Hutan Tropis",
-        gambar: "../image/fauna/Kasuari.jpg", // Sesuaikan path folder gambar Anda
+        gambar: "image/fauna/Kasuari.jpg", // Sesuaikan path folder gambar Anda
         deskripsi: "Kasuari adalah salah satu burung terbesar di dunia yang tidak bisa terbang. Dikenal dengan ciri khas helm bertanduk di kepala (kasque) dan warna kulit leher biru-merah yang mencolok.",
         deskripsi2: "Meskipun tampak anggun dan eksotis, kasuari dikenal sebagai salah satu burung paling soliter dan berbahaya di dunia jika merasa terancam, berkat cakar kakinya yang kuat dan tajam seperti belati.",
         keunikan: [
@@ -363,7 +363,7 @@ const dataSpesies = [
         status: "Lestari / Budaya",
         habitat: "Pekarangan & Taman Budaya Jawa",
         peran: "Bunga Sakral Tradisi Jawa",
-        gambar: "../image/flora/Kantil.jpg",
+        gambar: "image/flora/Kantil.jpg",
         deskripsi: "Kantil dikenal sebagai tumbuhan berbunga harum yang mempunyai nilai sejarah dan budaya yang sangat kental bagi masyarakat Jawa.",
         deskripsi2: "Bunganya yang putih krem mekar dengan wangi paling kuat pada sore hingga malam hari. Hingga kini kantil masih lekat dalam berbagai upacara adat, dan banyak ditanam di keraton, makam, serta pekarangan rumah.",
         keunikan: [
@@ -810,7 +810,7 @@ const dataTamanNasional = [
         zona: "Asiatis",
         pulau: "Sumatra",
         provinsi: "Aceh & Sumatra Utara",
-        gambar: "../image/taman-nasional/gunung-leuser.jpg",
+        gambar: "image/taman-nasional/gunung-leuser.jpg",
         deskripsi: "Kawasan hutan hujan tropis dataran rendah hingga pegunungan di Sumatra yang menjadi habitat empat satwa kunci sekaligus dan beragam bunga raksasa endemik.",
         flora: "Rafflesia arnoldii, Bunga Bangkai (Amorphophallus), Meranti, Damar",
         fauna: "Harimau Sumatra, Orangutan Sumatra, Gajah Sumatra, Badak Sumatra"
@@ -820,7 +820,7 @@ const dataTamanNasional = [
         zona: "Asiatis",
         pulau: "Kalimantan",
         provinsi: "Kalimantan Tengah",
-        gambar: "../image/taman-nasional/tanjung-puting.jpg",
+        gambar: "image/taman-nasional/tanjung-puting.jpg",
         deskripsi: "Ekosistem hutan rawa gambut, hutan kerangas, dan sungai hitam yang menjadi pusat rehabilitasi dan konservasi primata khas Kalimantan.",
         flora: "Anggrek Hitam, Ramin, Nipah, Meranti Rawa, Kantong Semar",
         fauna: "Orangutan Kalimantan, Bekantan, Owa-owa, Beruang Madu, Enggang"
@@ -830,7 +830,7 @@ const dataTamanNasional = [
         zona: "Peralihan",
         pulau: "Sulawesi",
         provinsi: "Sulawesi Tengah",
-        gambar: "../image/taman-nasional/lore-lindu.jpg",
+        gambar: "image/taman-nasional/lore-lindu.jpg",
         deskripsi: "Hutan pegunungan berkabut di jantung Wallacea yang menyimpan kekayaan satwa endemik Sulawesi serta situs megalitik kuno.",
         flora: "Eboni Sulawesi, Leda (Eucalyptus deglupta), Anggrek Serat, Rotan",
         fauna: "Anoa Dataran Tinggi, Babirusa, Tarsius, Burung Maleo, Kuskus Beruang"
@@ -840,7 +840,7 @@ const dataTamanNasional = [
         zona: "Peralihan",
         pulau: "Nusa Tenggara",
         provinsi: "Nusa Tenggara Timur",
-        gambar: "../image/taman-nasional/tn-komodo.jpg",
+        gambar: "image/taman-nasional/tn-komodo.jpg",
         deskripsi: "Kepulauan savana kering, bukit lontar, dan perairan terumbu karang tempat hidup kadal purba terbesar di dunia di zona peralihan Wallacea.",
         flora: "Pohon Lontar, Asam Jawa, Kesambi, Mangrove, Padang Savana",
         fauna: "Komodo, Rusa Timor, Kerbau Liar, Kakaktua Jambul Kuning, Pari Manta"
@@ -850,7 +850,7 @@ const dataTamanNasional = [
         zona: "Australis",
         pulau: "Papua",
         provinsi: "Papua Tengah & Pegunungan",
-        gambar: "../image/taman-nasional/lorentz.jpg",
+        gambar: "image/taman-nasional/lorentz.jpg",
         deskripsi: "Kawasan konservasi terbesar di Asia Tenggara yang membentang dari rawa pesisir tropis hingga puncak bersalju abadi Pegunungan Jayawijaya.",
         flora: "Matoa, Pandan Gunung, Nothofagus, Anggrek Papua, Nipah",
         fauna: "Cendrawasih Ekor Panjang, Kasuari Gelambir Ganda, Kanguru Pohon, Kuskus"
@@ -860,7 +860,7 @@ const dataTamanNasional = [
         zona: "Australis",
         pulau: "Papua",
         provinsi: "Papua Selatan",
-        gambar: "../image/taman-nasional/wasur.jpg",
+        gambar: "image/taman-nasional/wasur.jpg",
         deskripsi: "Lahan basah dan sabana luas di selatan Papua yang menjadi persinggahan jutaan burung migran serta rumah bagi satwa khas Paparan Sahul.",
         flora: "Kayu Putih (Melaleuca), Sagu, Eucalyptus, Akasia, Teratai Rawa",
         fauna: "Walabi Lincah, Kasuari Gelambir Satu, Burung Cendrawasih, Pelikan"
