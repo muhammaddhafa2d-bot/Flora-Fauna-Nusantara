@@ -4,7 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#123e2b">
     <title>Video Dokumenter - Puspa & Satwa Nusantara</title>
+    <link rel="icon" type="image/png" href="image/Logo/logo.png">
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -47,17 +49,17 @@
 
             <!-- Kotak Thumbnail Utama yang bisa diklik untuk memicu fungsi putarVideo() -->
             <div class="video-card" onclick="putarVideo()"
-                style="cursor: pointer; max-width: 800px; margin: 0 auto; position: relative; border-radius: 8px; overflow: hidden; background: #000;">
+                style="cursor: pointer; max-width: 800px; margin: 0 auto; position: relative; border-radius: 14px; overflow: hidden; background: #000;">
                 <!-- Ganti src di bawah dengan gambar poster/thumbnail lokal Anda, misal: images/poster.jpg -->
                 <img src="vidio/Jejak.jpg" alt="Thumbnail Video"
-                    style="width: 100%; display: block; opacity: 0.8;">
+                    style="width: 100%; display: block; opacity: 0.78;">
 
                 <div class="play-overlay"
-                    style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; color: white;">
-                    <button class="play-btn"
-                        style="font-size: 2rem; background: rgba(0,0,0,0.6); color: white; border: none; border-radius: 50%; width: 60px; height: 60px; cursor: pointer;">▶</button>
-                    <h3 style="margin-top: 10px;">Jejak Rimba Tersembunyi Kalimantan</h3>
-                    <p style="font-size: 0.85rem; opacity: 0.8; margin-top: 4px;">Klik untuk memutar video dokumenter
+                    style="text-align: center; color: white; padding: 16px;">
+                    <button type="button" class="play-btn" aria-label="Putar video dokumenter utama"
+                        style="font-size: 1.6rem; background: rgba(0,0,0,0.65); color: white; border: none; border-radius: 50%; width: 60px; height: 60px; cursor: pointer;">▶</button>
+                    <h3 style="margin-top: 8px; text-shadow: 0 2px 8px rgba(0,0,0,0.6);">Jejak Rimba Tersembunyi Kalimantan</h3>
+                    <p style="font-size: 0.85rem; opacity: 0.9; margin-top: 4px; text-shadow: 0 1px 6px rgba(0,0,0,0.6);">Klik untuk memutar video dokumenter
                     </p>
                 </div>
             </div>
@@ -74,7 +76,7 @@
                 <article class="video-item-card">
                     <div class="video-player-wrap">
                         <!-- Ganti src di bawah dengan path file video .mp4 milik Anda -->
-                        <video class="html-video-player" controls preload="metadata" poster="image/Logo/Harimau.jpg"
+                        <video class="html-video-player" controls preload="none" poster="image/Logo/Harimau.jpg"
                             onplay="this.nextElementSibling.style.display='none'"
                             onended="this.nextElementSibling.style.display='flex'">
                             <source src="vidio/sumatra.mp4" type="video/mp4">
@@ -96,7 +98,7 @@
                 <article class="video-item-card">
                     <div class="video-player-wrap">
                         <!-- Ganti src di bawah dengan path file video .mp4 milik Anda -->
-                        <video class="html-video-player" controls preload="metadata" poster="image/Logo/Komodo.jpg"
+                        <video class="html-video-player" controls preload="none" poster="image/Logo/Komodo.jpg"
                             onplay="this.nextElementSibling.style.display='none'"
                             onended="this.nextElementSibling.style.display='flex'">
                             <source src="vidio/komodo.mp4" type="video/mp4">
@@ -118,7 +120,7 @@
                 <article class="video-item-card">
                     <div class="video-player-wrap">
                         <!-- Ganti src di bawah dengan path file video .mp4 milik Anda -->
-                        <video class="html-video-player" controls preload="metadata" poster="image/fauna/Cendrawasih.jpg"
+                        <video class="html-video-player" controls preload="none" poster="image/fauna/Cendrawasih.jpg"
                             onplay="this.nextElementSibling.style.display='none'"
                             onended="this.nextElementSibling.style.display='flex'">
                             <source src="vidio/cendrawasih.mp4" type="video/mp4">
@@ -160,7 +162,7 @@
                     </div>
                     <p class="audio-desc">Rekaman suara embun pagi, gemericik sungai, dan seruan owa di kanopi Kalimantan.</p>
                     <!-- Masukkan file audio Anda (mis. audio/hutan-kalimantan.mp3) di bawah ini -->
-                    <audio class="html-audio-player" controls preload="metadata">
+                    <audio class="html-audio-player" controls preload="none">
                         <source src="audio/kalimantan.mp3" type="audio/mpeg">
                         Browser Anda tidak mendukung pemutar audio HTML5.
                     </audio>
@@ -178,7 +180,7 @@
                     </div>
                     <p class="audio-desc">Panggilan khas burung cendrawasih jantan di dataran rendah hutan hujan Papua.</p>
                     <!-- Masukkan file audio Anda (mis. audio/kicau-cendrawasih.mp3) di bawah ini -->
-                    <audio class="html-audio-player" controls preload="metadata">
+                    <audio class="html-audio-player" controls preload="none">
                         <source src="audio/cendrawasih.mp3" type="audio/mpeg">
                         Browser Anda tidak mendukung pemutar audio HTML5.
                     </audio>
@@ -196,7 +198,7 @@
                     </div>
                     <p class="audio-desc">Rekaman suara alam pegunungan Sumatra saat senja menjelang di kawasan Taman Nasional.</p>
                     <!-- Masukkan file audio Anda (mis. audio/rimba-leuser.mp3) di bawah ini -->
-                    <audio class="html-audio-player" controls preload="metadata">
+                    <audio class="html-audio-player" controls preload="none">
                         <source src="audio/leuser.mp3" type="audio/mpeg">
                         Browser Anda tidak mendukung pemutar audio HTML5.
                     </audio>

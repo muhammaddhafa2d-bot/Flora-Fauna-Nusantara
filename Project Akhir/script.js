@@ -10,7 +10,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
     // Slider hero otomatis (hanya di halaman Beranda)
     if (document.getElementById("heroSliderImg")) {
-        gantiSlideHero();
+        gantiSlideHero(true);
         mulaiIntervalHero();
     }
     
@@ -65,7 +65,7 @@ let currentIndexHero = 0;
 let autoSlideInterval;
 let pauseTimeout;
 
-function gantiSlideHero() {
+function gantiSlideHero(langsung = false) {
     const imgElement = document.getElementById("heroSliderImg");
     const tagElement = document.getElementById("heroTag");
     const titleElement = document.getElementById("heroTitle");
@@ -73,12 +73,11 @@ function gantiSlideHero() {
 
     if (!imgElement) return;
 
-    imgElement.style.opacity = 0;
-    imgElement.style.transform = "scale(1.02)";
-
-    setTimeout(() => {
+    const terapkanSlide = () => {
         const current = slidesHero[currentIndexHero];
-        imgElement.src = current.gambar;
+        if (imgElement.getAttribute("src") !== current.gambar) {
+            imgElement.src = current.gambar;
+        }
         imgElement.alt = current.judul;
         tagElement.textContent = current.tag;
         titleElement.textContent = current.judul;
@@ -91,7 +90,17 @@ function gantiSlideHero() {
 
         imgElement.style.opacity = 1;
         imgElement.style.transform = "scale(1)";
-    }, 300);
+    };
+
+    if (langsung) {
+        terapkanSlide();
+        return;
+    }
+
+    imgElement.style.opacity = 0;
+    imgElement.style.transform = "scale(1.02)";
+
+    setTimeout(terapkanSlide, 300);
 }
 
 function gantiSlideOtomatis() {
@@ -633,9 +642,9 @@ function tampilkanSpesies() {
         const badgeWarna = item.kategori === "Tumbuhan" ? "🌿 Tumbuhan" : "🐾 Hewan";
 
         kartu.innerHTML = `
-            <img src="${item.gambar}" alt="${item.nama}" loading="lazy">
+            <img src="${item.gambar}" alt="${item.nama}" loading="lazy" decoding="async">
             <div class="card-body">
-                <div style="display: flex; gap: 20px; margin-bottom: 6px;">
+                <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 6px;">
                     <span class="badge">${badgeWarna}</span>
                     <span class="badge" style="background: #eef4f1; color: #5a6b60;">📍 ${item.asal}</span>
                 </div>
@@ -927,7 +936,7 @@ function tampilkanTamanNasional() {
                 : "🦜 Zona Australis";
 
         kartu.innerHTML = `
-            <img src="${item.gambar}" alt="${item.nama}" loading="lazy">
+            <img src="${item.gambar}" alt="${item.nama}" loading="lazy" decoding="async">
             <div class="card-body">
                 <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 6px;">
                     <span class="badge">${labelZona}</span>
