@@ -2083,81 +2083,8 @@ body {
     gap: 8px 20px;
 }
 
-/* SITEMAP DI DALAM FOOTER */
+/* TAUTAN FOOTER & COMPACT FOOTER */
 .footer-links a:hover {
-    color: var(--primary);
-    text-decoration: underline;
-}
-
-.footer-sitemap {
-    border-top: 1px solid var(--border-color);
-    padding: 26px 0 28px;
-}
-
-.footer-sitemap-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 16px;
-}
-
-.footer-sitemap-head h4 {
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 1px;
-    color: var(--text-dark);
-}
-
-.footer-sitemap-more {
-    font-size: 0.82rem;
-    font-weight: 600;
-    color: var(--primary-light);
-    text-decoration: none;
-}
-
-.footer-sitemap-more:hover {
-    text-decoration: underline;
-}
-
-.footer-sitemap-grid {
-    list-style: none;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
-}
-
-.footer-sitemap-grid > li > .sitemap-lvl1 {
-    display: inline-block;
-    font-family: var(--font-heading);
-    font-size: 0.92rem;
-    font-weight: 700;
-    color: var(--primary);
-    text-decoration: none;
-    margin-bottom: 8px;
-}
-
-.footer-sitemap-grid > li > .sitemap-lvl1:hover {
-    text-decoration: underline;
-}
-
-.footer-sitemap-grid ul {
-    list-style: none;
-    padding-left: 12px;
-    border-left: 1px solid #d2ddd6;
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-}
-
-.footer-sitemap-grid ul a {
-    font-size: 0.82rem;
-    color: var(--text-muted);
-    text-decoration: none;
-}
-
-.footer-sitemap-grid ul a:hover {
     color: var(--primary);
     text-decoration: underline;
 }
@@ -2184,9 +2111,6 @@ body {
     .zona-grid, .video-grid-3, .audio-grid {
         grid-template-columns: 1fr;
     }
-    .footer-sitemap-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
 }
 
 @media (max-width: 768px) {
@@ -2201,11 +2125,5 @@ body {
     }
     .footer-compact-right {
         align-items: flex-start;
-    }
-}
-
-@media (max-width: 560px) {
-    .footer-sitemap-grid {
-        grid-template-columns: 1fr;
     }
 }
